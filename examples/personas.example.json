@@ -109,6 +109,7 @@
       "U02"
      ],
      "check": [
+      "[source]",
       "[formula]"
      ]
     }
