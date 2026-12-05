@@ -1,0 +1,412 @@
+{
+ "meta": {
+  "product": "Beam deflection calculator (the persona-tech demo)",
+  "purpose": "Get the deflection of a beam with your own values and pass on a result someone else can check",
+  "decision_use": [
+   "which inputs appear on the first screen",
+   "whether export is a first-release feature",
+   "wording of results for reviewers"
+  ],
+  "consumers": [
+   "product owner",
+   "UI developer",
+   "design review"
+  ],
+  "updated": "2026-12-05",
+  "review_after_days": 180,
+  "seed": "builder-demo",
+  "title_lang": "en",
+  "count": 60,
+  "layers": [
+   "online",
+   "ui"
+  ],
+  "profile": {
+   "type": "internal_tool",
+   "minors": false,
+   "managed": 0.9,
+   "sensitive": false,
+   "interacts": false,
+   "stakes": "medium",
+   "devices": {
+    "laptop": 0.6,
+    "desktop": 0.3,
+    "phone": 0.1
+   }
+  }
+ },
+ "sources": {
+  "U01": {
+   "type": "interview",
+   "text": "Demo data, invented for this example: interviews with design engineers about hand calculations",
+   "n": 6,
+   "date": "2026-11"
+  },
+  "U02": {
+   "type": "observation",
+   "text": "Demo data, invented for this example: observed two design reviews where results were checked",
+   "n": 2,
+   "date": "2026-11"
+  },
+  "U03": {
+   "type": "survey",
+   "text": "Demo data, invented for this example: short survey on devices and languages",
+   "n": 41,
+   "date": "2026-11"
+  },
+  "P01": {
+   "type": "paper",
+   "text": "Ferguson et al. 2017: engineers differ within one job title (53 innovators, 10 personas)",
+   "n": 53
+  },
+  "P02": {
+   "type": "paper",
+   "text": "Barrick & Mount 1991: conscientiousness is the most consistent predictor of job performance (scan; numbers not re-checked)"
+  },
+  "A01": {
+   "type": "assumption",
+   "text": "Role shares are a guess until usage logs exist"
+  }
+ },
+ "personas": [
+  {
+   "id": "D01",
+   "kind": "primary",
+   "role": "design_novice",
+   "title": {
+    "ja": "設計・新人（機械系卒）、手計算を確かめたい",
+    "en": "New design engineer checking a hand calculation",
+    "de": "Neuer Konstrukteur, der eine Handrechnung prüft"
+   },
+   "summary": "Wants to be sure a hand-calculated deflection is right before a senior sees it.",
+   "sources": [
+    "U01",
+    "U03"
+   ],
+   "share": 0.4,
+   "weight": 3,
+   "expertise": "novice",
+   "stage": [
+    3,
+    6
+   ],
+   "motive": "achievement",
+   "goals": [
+    {
+     "text": "Confirm a hand-calculated deflection with the same inputs in under five minutes",
+     "sources": [
+      "U01"
+     ],
+     "check": [
+      "[result]",
+      "[value-ok]"
+     ]
+    },
+    {
+     "text": "Know which formula and assumptions the tool used, to explain it to a senior",
+     "sources": [
+      "U01",
+      "U02"
+     ],
+     "check": [
+      "[formula]"
+     ]
+    }
+   ],
+   "scenarios": [
+    {
+     "situation": "Has a sketch with span, load and section; no CAD file yet",
+     "action": "Looks for an example close to the sketch and changes the values",
+     "outcome": "Gives up if units are unclear",
+     "sources": [
+      "U01"
+     ]
+    }
+   ],
+   "pains": [
+    "Units not shown next to fields",
+    "Results without the formula"
+   ],
+   "decision_criteria": [
+    "Can I show this to my senior without being embarrassed?"
+   ],
+   "context": {
+    "device": {
+     "laptop": 0.8,
+     "desktop": 0.2
+    },
+    "lang": {
+     "ja": 0.7,
+     "en": 0.3
+    },
+    "patience_s": [
+     60,
+     300
+    ],
+    "input": "mouse"
+   },
+   "traits": {
+    "C": 0.4,
+    "N": 0.5,
+    "sources": [
+     "U01"
+    ]
+   },
+   "quotes": [
+    {
+     "text": "I don't trust a number I can't trace.",
+     "source": "U01"
+    }
+   ],
+   "requirements": [
+    "R-01 units beside every input",
+    "R-02 formula shown with the result"
+   ],
+   "expect": [
+    {
+     "when": [],
+     "must": [
+      "[result]",
+      "[value-ok]"
+     ],
+     "must_not": [
+      "[error]"
+     ]
+    }
+   ],
+   "tech": {
+    "roster": "P001",
+    "tasks": [
+     "find_tool",
+     "load_example",
+     "compute"
+    ],
+    "has_data": 0.2,
+    "max_steps": 8
+   }
+  },
+  {
+   "id": "D02",
+   "kind": "secondary",
+   "role": "reviewer_phone",
+   "title": {
+    "ja": "審査側・スマホで結果だけ見る",
+    "en": "Reviewer who only sees the result on a phone",
+    "de": "Prüfer, der nur das Ergebnis am Handy sieht"
+   },
+   "summary": "Checks a colleague's number between meetings; never enters values.",
+   "sources": [
+    "U02",
+    "U03"
+   ],
+   "share": 0.2,
+   "weight": 2,
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "power",
+   "goals": [
+    {
+     "text": "See inputs, formula and result together on one phone screen",
+     "sources": [
+      "U02"
+     ],
+     "check": [
+      "[result]",
+      "[formula]"
+     ]
+    }
+   ],
+   "scenarios": [
+    {
+     "situation": "Gets a link in chat during a meeting break",
+     "action": "Opens it on a phone, scrolls for the inputs",
+     "outcome": "Asks for a screenshot if inputs are hidden",
+     "sources": [
+      "U02"
+     ]
+    }
+   ],
+   "pains": [
+    "Inputs not visible next to the result"
+   ],
+   "decision_criteria": [
+    "Can I approve without opening my laptop?"
+   ],
+   "context": {
+    "device": "phone",
+    "lang": {
+     "ja": 0.5,
+     "en": 0.25,
+     "de": 0.25
+    },
+    "patience_s": [
+     30,
+     120
+    ],
+    "translate": 0.3
+   },
+   "requirements": [
+    "R-03 result view with inputs, formula and units"
+   ],
+   "expect": [
+    {
+     "when": [],
+     "must": [
+      "[result]"
+     ]
+    }
+   ],
+   "tech": {
+    "roster": "P094",
+    "tasks": [
+     "find_tool",
+     "load_example",
+     "compute"
+    ],
+    "has_data": 0.0,
+    "max_steps": 8
+   }
+  },
+  {
+   "id": "D03",
+   "kind": "secondary",
+   "role": "cae_analyst",
+   "title": {
+    "ja": "解析担当・他の FE ソフトと突き合わせる",
+    "en": "Analyst comparing with other FE software",
+    "de": "Berechner, der mit anderer FE-Software vergleicht"
+   },
+   "summary": "Uses the tool as a quick sanity check against a finite-element run.",
+   "sources": [
+    "U01",
+    "P01",
+    "A01"
+   ],
+   "share": 0.15,
+   "weight": 2,
+   "expertise": "expert",
+   "stage": [
+    5
+   ],
+   "motive": "achievement",
+   "goals": [
+    {
+     "text": "Reproduce a textbook load case and compare it with an FE result to the third digit",
+     "sources": [
+      "U01"
+     ],
+     "check": [
+      "[value-ok]"
+     ]
+    }
+   ],
+   "scenarios": [
+    {
+     "situation": "Has an FE result that looks too stiff",
+     "action": "Enters the same case by hand",
+     "outcome": "Trusts the tool only if boundary conditions are named",
+     "sources": [
+      "U01"
+     ]
+    }
+   ],
+   "pains": [
+    "Boundary conditions not named"
+   ],
+   "decision_criteria": [
+    "Are support conditions stated the way FE software states them?"
+   ],
+   "context": {
+    "device": {
+     "desktop": 1.0
+    },
+    "lang": {
+     "en": 0.5,
+     "de": 0.5
+    },
+    "patience_s": [
+     60,
+     240
+    ]
+   },
+   "requirements": [
+    "R-04 support conditions named in standard terms"
+   ],
+   "expect": [
+    {
+     "when": [],
+     "must": [
+      "[result]",
+      "[value-ok]"
+     ]
+    }
+   ],
+   "tech": {
+    "roster": "P021",
+    "tasks": [
+     "compute"
+    ],
+    "has_data": 0.9,
+    "max_steps": 6
+   }
+  },
+  {
+   "id": "N01",
+   "kind": "negative",
+   "role": "structural_certifier",
+   "title": {
+    "ja": "対象外：構造計算書を正式に提出する人",
+    "en": "Not for: someone submitting official structural calculations",
+    "de": "Nicht für: jemand, der offizielle Statik einreicht"
+   },
+   "not_for_reason": "The tool is a quick check, not certified software; official submissions need validated tools.",
+   "on_arrival": [
+    "not for official structural calculations"
+   ]
+  },
+  {
+   "id": "E01",
+   "kind": "edge",
+   "role": "edge",
+   "title": {
+    "ja": "小数点にコンマを打つドイツの技術者",
+    "en": "German engineer typing a decimal comma",
+    "de": "Ingenieur, der ein Dezimalkomma tippt"
+   },
+   "sources": [
+    "U03"
+   ],
+   "edge": {
+    "weight": 2,
+    "expertise": "intermediate",
+    "stage": [
+     6
+    ],
+    "motive": "achievement",
+    "has_data": true,
+    "context": {
+     "lang": "de",
+     "device": "laptop",
+     "width": 1366,
+     "input": "mouse",
+     "patience_s": 120
+    },
+    "tasks": [
+     "compute"
+    ],
+    "expect": {
+     "must": [
+      "[result]",
+      "[value-ok]"
+     ],
+     "must_not": [
+      "[error]"
+     ],
+     "max_steps": 6
+    }
+   }
+  }
+ ]
+}

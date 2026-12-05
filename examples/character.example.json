@@ -1,0 +1,76 @@
+{
+ "meta": {
+  "mode": "character",
+  "purpose": "Two fictional characters for a novel draft; C01 is also exported as an edge persona to test a self-check about children taking on adult roles",
+  "updated": "2026-12-05"
+ },
+ "sources": {},
+ "personas": [
+  {
+   "id": "C01", "kind": "character", "fictional": true, "role": "protagonist",
+   "title": "Maintenance engineer who never asks for help",
+   "summary": "34, maintenance engineer at a regional rail operator. Reliable, quietly exhausted, cannot accept care.",
+   "baseline": {"age": 6, "traits": {"O": 0.3, "C": 0.0, "E": 0.4, "A": 0.3, "N": 0.0}, "note": "Lively, curious child before the family's situation changed"},
+   "events": [
+    {"id": "EV1", "age": 9, "until_age": 17, "category": "parentification", "chronicity": "chronic", "relational": true, "depiction": "summary",
+     "summary": "A parent's long illness; the other parent worked nights. She cooked, managed medicine and looked after a younger sibling. Nobody asked how she was.",
+     "unmet_needs": ["being cared for", "play", "being allowed to be helpless"],
+     "appraisal": "My needs are a burden. I am safe and loved only while I am useful.",
+     "schemas": ["emotional_deprivation", "self_sacrifice", "unrelenting_standards"],
+     "attachment": "dismissing"},
+    {"id": "EV2", "age": 22, "category": "betrayal", "chronicity": "single", "relational": true, "depiction": "referenced",
+     "summary": "The one time she relied on a partner during exams, he left. She read it as proof of EV1's lesson.",
+     "appraisal": "Relying on someone is how you get dropped."}
+   ],
+   "coping": {"overcompensation": "Over-functions: takes every night shift, fixes things before anyone notices",
+              "avoidance": "Changes the subject when asked about herself; stays busy",
+              "surrender": "Accepts being taken for granted as normal"},
+   "maintenance": [
+    "Never asks for help, so never learns that people would help: the belief is never tested",
+    "Chooses roles where she is needed and others depend on her (environment selection)",
+    "Reads a colleague's offer of help as a judgement that she failed",
+    "Tells her past as a story of toughness, which keeps the cost hidden (contamination masked as competence)"
+   ],
+   "traits_now": {"O": 0.1, "C": 1.2, "E": -0.3, "A": 0.6, "N": 0.6},
+   "trait_shift_note": "Conscientiousness and neuroticism rose, extraversion fell, compared with the baseline. Shifts are kept moderate on purpose: life events move traits a little, and traits also steer which events happen.",
+   "behaviors": ["First in, last out", "Says 'it's fine' before the question ends", "Remembers everyone's birthdays; nobody knows hers", "Gets sharp when she is ill and has to stay home"],
+   "triggers": ["Being told to rest", "Someone doing her task without asking", "Hospitals, the smell of disinfectant"],
+   "self_story": {"tells_it_as": "I just like being independent. My childhood was normal; everyone helps at home.",
+                  "truth": "She carried adult duties for eight years and learned that her needs do not count.",
+                  "honesty": "self_deceived",
+                  "answers": {"helped_at_home": "a little", "felt_responsible_for_parent": "no"}},
+   "narrative": "contamination, with a possible turn to redemption",
+   "protective_factors": ["A grandmother who visited on Sundays and let her be a child", "A teacher at technical school who praised her questions, not her output", "Real competence that earns her respect"],
+   "choices": ["Chose a job that keeps others safe", "Refuses promotions that would take her away from the shop floor"],
+   "change_conditions": ["A team where asking for help is normal and nothing bad follows (repeated corrective experiences)", "An injury that forces her to depend on others, and they come through", "Someone who notices her birthday"],
+   "growth": "If she changes, it shows as relating to others (letting people in) and new possibilities, not as becoming carefree",
+   "content_notes": ["chronic parental illness", "emotional neglect (summary only)"],
+   "uses": ["novel protagonist", "edge persona for a self-check on children taking on adult roles"],
+   "context": {"lang": "ja"},
+   "expect": {"must": ["[hint]"], "must_not": ["[none]"]}
+  },
+  {
+   "id": "C02", "kind": "character", "fictional": true, "role": "supporting",
+   "title": "Courier who recovered after a crash",
+   "summary": "41, bicycle courier. Hit by a car at 38; back at work within a year.",
+   "baseline": {"age": 37, "traits": {"O": 0.8, "C": -0.2, "E": 1.0, "A": 0.4, "N": -0.5}, "note": "Outgoing, takes risks for fun"},
+   "events": [
+    {"id": "EV1", "age": 38, "category": "accident", "chronicity": "single", "relational": false, "depiction": "summary",
+     "summary": "Collision at a crossing; broken leg, months of rehabilitation.",
+     "appraisal": "That was bad luck at one crossing, not proof that the world is dangerous."}
+   ],
+   "coping": {"approach": "Talked about it with friends, went back to the same street with a friend after three months"},
+   "maintenance": ["Nothing keeps a fear loop going: he tested the belief early and it did not hold"],
+   "traits_now": {"O": 0.8, "C": 0.2, "E": 0.9, "A": 0.5, "N": -0.3},
+   "trait_shift_note": "Small rise in conscientiousness (wears a helmet now); otherwise close to the baseline. Recovery after a dip is a common trajectory.",
+   "behaviors": ["Jokes about his scar", "Slows down at that one crossing, still"],
+   "triggers": ["Screeching brakes make him flinch for a second"],
+   "self_story": {"tells_it_as": "Worst year of my life, and I got a better helmet out of it.", "truth": "A hard year; he recovered.", "honesty": "honest"},
+   "narrative": "redemption",
+   "protective_factors": ["Close friends", "Stable income from sick pay", "Openness to talk about it"],
+   "change_conditions": ["Already changed: shows the contrast with C01"],
+   "content_notes": ["traffic accident (summary)"],
+   "uses": ["contrast character: not every hard event fixes a personality"]
+  }
+ ]
+}
