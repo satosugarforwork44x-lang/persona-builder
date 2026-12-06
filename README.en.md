@@ -4,15 +4,16 @@
 
 Build a few deep, source-grounded **design personas** from user research (interviews, observation, surveys, logs), audit them, link them to requirements, and export them for [persona-validation](https://github.com/satosugarforwork44x-lang/persona-validation) and [persona-tech](https://github.com/satosugarforwork44x-lang/persona-tech). It also builds fictional characters whose personality follows from a traceable life history.
 
-## How the three skills split the work
+## How the four skills split the work
 
 | Skill | Makes | Count | Question |
 |---|---|---|---|
 | **persona-builder** (this) | design personas from research; fictional characters | 3–7 (assumption) | Who are we designing for, and what must they be able to do? |
 | persona-validation | test populations sampled around roles | 100+ | Does the consumer product get each person to their goal? |
 | persona-tech | task personas for technical tools (188-archetype roster) | 50+ | Which usability problems hurt which engineers, ranked? |
+| [persona-biz](https://github.com/satosugarforwork44x-lang/persona-biz) | business archetypes chosen per case to review a business case | 10–20 per case | Who decides, buys, resists or misuses it, and does the business hold up? |
 
-The builder writes the roles; the siblings sample many people around each role and test the product.
+The builder writes the roles; validation and tech sample many people around each role and test the product. biz reviews business cases rather than products, with archetypes chosen per case (it does not take builder exports).
 
 ## What it does
 
@@ -38,6 +39,7 @@ Add this folder as a Claude skill (`SKILL.md` is the entry point), or run the sc
 ```bash
 python3 scripts/lint_personas.py examples/personas.example.json -o AUDIT.md
 python3 scripts/export_spec.py examples/personas.example.json --target both --out-dir out/
+python3 scripts/check_docs.py      # README and SKILL match the repository (paths, counts)
 cd examples && ./selftest.sh   # also runs the sibling generators if their repositories sit next to this one
 ```
 

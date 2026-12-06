@@ -25,3 +25,5 @@ else
   echo "persona-tech not found at $PT (set PT=...); skipped"
 fi
 echo "reports in $OUT"
+
+python3 ../scripts/check_docs.py
