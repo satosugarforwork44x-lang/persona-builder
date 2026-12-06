@@ -4,15 +4,16 @@
 
 利用者調査（インタビュー・観察・アンケート・ログ）から、少数の深い「設計用の人物像（ペルソナ）」を作るスキルです。出来上がった人物像を点検し、要求と結び付けたうえで、[persona-validation](https://github.com/satosugarforwork44x-lang/persona-validation) と [persona-tech](https://github.com/satosugarforwork44x-lang/persona-tech) にそのまま渡せる形で書き出します。生い立ちから性格がどう出来上がったかをたどれる、架空の登場人物も作れます。
 
-## 3つのスキルの分担
+## 4つのスキルの分担
 
 | スキル | 作るもの | 数 | 答える問い |
 |---|---|---|---|
 | **persona-builder**（これ） | 調査にもとづく設計用の人物像、架空の登場人物 | 3〜7人（仮定） | 誰のために、何ができるように作るのか |
 | persona-validation | 役割のまわりに大量に生成したテスト用の人 | 100人以上 | 一般向けの製品で、一人ひとりが目的に届くか |
 | persona-tech | 技術ツール向けの作業者（188種類の原型から） | 50人以上 | どの使いにくさが、どの技術者を、どれだけ困らせるか |
+| [persona-biz](https://github.com/satosugarforwork44x-lang/persona-biz) | 事業の案件を審査する事業の原型（事業ごとに選出） | 10〜20人 | 誰が決め・買い・反対し、事業は成り立つか |
 
-builder が「役割」を書き、validation と tech がそのまわりに大量の人を生成して製品を試します。
+builder が「役割」を書き、validation と tech がそのまわりに大量の人を生成して製品を試します。biz は製品ではなく事業の案件を、事業ごとに選んだ原型で審査します（builder からの書き出しは使いません）。
 
 ## できること
 
@@ -44,6 +45,7 @@ builder が「役割」を書き、validation と tech がそのまわりに大�
 ```bash
 python3 scripts/lint_personas.py examples/personas.example.json -o AUDIT.md
 python3 scripts/export_spec.py examples/personas.example.json --target both --out-dir out/
+python3 scripts/check_docs.py      # README・SKILL と実物（パス・件数）の一致を確認
 cd examples && ./selftest.sh   # 兄弟リポジトリが隣にあれば、その生成スクリプトまで実行
 ```
 

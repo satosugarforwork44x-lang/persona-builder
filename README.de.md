@@ -4,15 +4,16 @@
 
 Erstellt aus Nutzerforschung (Interviews, Beobachtung, Umfragen, Logs) wenige, tiefe und quellenbasierte **Design-Personas**, prüft sie, verknüpft sie mit Anforderungen und exportiert sie für [persona-validation](https://github.com/satosugarforwork44x-lang/persona-validation) und [persona-tech](https://github.com/satosugarforwork44x-lang/persona-tech). Außerdem entstehen fiktive Figuren, deren Persönlichkeit sich nachvollziehbar aus ihrer Lebensgeschichte ergibt.
 
-## Aufgabenteilung der drei Skills
+## Aufgabenteilung der vier Skills
 
 | Skill | Erzeugt | Anzahl | Frage |
 |---|---|---|---|
 | **persona-builder** (dieser) | Design-Personas aus Forschung; fiktive Figuren | 3–7 (Annahme) | Für wen entwerfen wir, und was muss diese Person tun können? |
 | persona-validation | Testpopulationen rund um Rollen | 100+ | Erreicht jede Person im Endkundenprodukt ihr Ziel? |
 | persona-tech | Aufgaben-Personas für technische Werkzeuge (188 Archetypen) | 50+ | Welche Bedienprobleme treffen welche Ingenieure, nach Gewicht? |
+| [persona-biz](https://github.com/satosugarforwork44x-lang/persona-biz) | Geschäfts-Archetypen, je Fall ausgewählt, zur Prüfung eines Business Case | 10–20 je Fall | Wer entscheidet, kauft, widersetzt sich oder missbraucht – und trägt das Geschäft? |
 
-Der Builder schreibt die Rollen; die Geschwister-Skills erzeugen viele Personen um jede Rolle und testen das Produkt.
+Der Builder schreibt die Rollen; validation und tech erzeugen viele Personen um jede Rolle und testen das Produkt. biz prüft Business Cases statt Produkte, mit je Fall ausgewählten Archetypen (ohne Builder-Export).
 
 ## Funktionen
 
@@ -38,6 +39,7 @@ Den Ordner als Claude-Skill hinzufügen (`SKILL.md` ist der Einstieg) oder die S
 ```bash
 python3 scripts/lint_personas.py examples/personas.example.json -o AUDIT.md
 python3 scripts/export_spec.py examples/personas.example.json --target both --out-dir out/
+python3 scripts/check_docs.py      # README und SKILL stimmen mit dem Repository überein (Pfade, Anzahlen)
 cd examples && ./selftest.sh   # startet auch die Generatoren der Geschwister-Repositories, wenn sie daneben liegen
 ```
 
