@@ -59,6 +59,17 @@ cd examples && ./selftest.sh   # startet auch die Generatoren der Geschwister-Re
 | `scripts/` | Prüfung und Export |
 | `examples/` | Design-Personas für den Demo-Rechner von persona-tech, Figuren, Selbsttest |
 
+## Als Claude-Skill installieren
+
+```bash
+python3 scripts/build_skill.py          # prüft SKILL.md und schreibt dist/persona-builder.skill
+python3 scripts/build_skill.py --check  # nur prüfen
+```
+
+- **Claude (App)**: `dist/persona-builder.skill` als Skill hinzufügen, sofern Ihre Organisation Uploads erlaubt. Ein Skill gleichen Namens wird vollständig ersetzt.
+- **Claude Code**: entpacken und den Ordner `persona-builder/` nach `~/.claude/skills/` (persönlich) oder in `.claude/skills/` eines Projekts legen.
+- Geprüft wird: `name` aus Kleinbuchstaben, Ziffern und Bindestrichen, höchstens 64 Zeichen; `description` höchstens 1.024 Zeichen, ohne spitze Klammern. `.git`, `dist` und Caches werden nicht gepackt.
+
 ## Grenzen
 
 - Personas ersetzen keine echten Nutzer; datenreiche Personas sind verlässlicher als annahmebasierte.

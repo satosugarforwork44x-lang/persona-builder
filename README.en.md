@@ -59,6 +59,17 @@ cd examples && ./selftest.sh   # also runs the sibling generators if their repos
 | `scripts/` | Audit and export |
 | `examples/` | Design personas for the persona-tech demo calculator, characters, self-test |
 
+## Install as a Claude skill
+
+```bash
+python3 scripts/build_skill.py          # checks SKILL.md and writes dist/persona-builder.skill
+python3 scripts/build_skill.py --check  # check only
+```
+
+- **Claude (app)**: add `dist/persona-builder.skill` as a skill, where your organisation allows uploads. A skill with the same name is replaced as a whole.
+- **Claude Code**: unzip it and put the `persona-builder/` folder in `~/.claude/skills/` (personal) or a project's `.claude/skills/`.
+- Checked: `name` in lowercase letters, digits and hyphens, at most 64 characters; `description` at most 1,024 characters, no angle brackets. `.git`, `dist` and caches are left out.
+
 ## Limits
 
 - Personas do not replace real users; data-rich personas beat assumption-based ones.

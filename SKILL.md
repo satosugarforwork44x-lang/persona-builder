@@ -66,3 +66,7 @@ For novels, games, role-play scenarios, training cases, or edge personas for sen
 - `examples/character.example.json` — two fictional characters: one whose personality was fixed by a chronic relational history, one who recovered after a single accident (contrast).
 - `examples/selftest.sh` — lint, export, and (if the sibling repositories are next to this one) run their generators.
 - `references/` — method, research, schema, audit codes, LLM drafting, handoff, character mode, bibliography.
+
+## Packaging
+
+`scripts/build_skill.py` checks this file's front matter against Claude's skill limits and writes `dist/persona-builder.skill` for upload; `--check` validates only.

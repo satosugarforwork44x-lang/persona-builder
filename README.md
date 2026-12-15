@@ -65,6 +65,17 @@ cd examples && ./selftest.sh   # 兄弟リポジトリが隣にあれば、そ�
 | `scripts/` | 点検と書き出し |
 | `examples/` | 設計用の例（persona-tech のデモ計算機向け）、登場人物の例、自己テスト |
 
+## Claude にスキルとして登録する
+
+```bash
+python3 scripts/build_skill.py          # SKILL.md を点検し dist/persona-builder.skill を作る
+python3 scripts/build_skill.py --check  # 点検だけ
+```
+
+- **Claude（アプリ）**：`dist/persona-builder.skill` をスキルとして追加します（組織でアップロードが許可されている場合）。同じ名前のスキルは丸ごと置き換わります。
+- **Claude Code**：zip を展開し、`persona-builder/` フォルダを `~/.claude/skills/`（自分用）またはプロジェクトの `.claude/skills/` に置きます。
+- 点検する項目：`name` は英小文字・数字・ハイフンで 64 字以内、`description` は 1,024 字以内で山かっこを含まない。`.git`・`dist`・キャッシュは同梱しません。
+
 ## 限界
 
 - 人物像は実際の利用者の代わりにはなりません。データにもとづく人物像のほうが、思い込みにもとづく人物像より信頼できます。
