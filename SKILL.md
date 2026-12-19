@@ -1,6 +1,6 @@
 ---
 name: persona-builder
-description: Build a few deep, source-grounded design personas from user research (interviews, observation, surveys, logs), audit them for the known persona defects, link them to requirements, and export them as specs for persona-validation and persona-tech. Also builds believable fictional characters whose personality comes from a traceable life history (formative events, beliefs, coping, the loop that keeps it going). Use when asked to create or review personas for a product, turn research notes into personas, check whether existing personas are any good, prepare personas for testing, or design a realistic character with a backstory or trauma.
+description: ユーザー調査（インタビュー、観察、アンケート、ログ）から、根拠をたどれる設計用のペルソナを数人分つくるスキル。よくあるペルソナの欠点を点検し、要件と結びつけ、persona-validation と persona-tech で使える形に書き出す。生い立ち、信念、心の傷への対処まで筋の通った、架空の登場人物もつくれる。ペルソナの作成や見直し、調査メモからの人物像づくり、今のペルソナの良し悪しの確認、小説やゲームの人物設定を頼まれたときに使う。Build a few source-grounded design personas from user research, audit existing ones for known defects, link them to requirements, export them for testing, or design a realistic fictional character with a traceable life history.
 ---
 
 # Persona builder
